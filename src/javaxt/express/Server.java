@@ -46,6 +46,18 @@ public class Server {
         else if (args.containsKey("-deploy")){
             Deploy.main(arguments);
         }
+        else if (args.containsKey("-compress")){
+            for (int i=0; i<arguments.length; i++){
+                String arg = arguments[i];
+                if (arg.equals("-compress")){
+                    javaxt.express.minification.JSCompressor.main(new String[]{
+                        arguments[i+1],
+                        arguments[i+2]
+                    });
+                    break;
+                }
+            }
+        }
         else if (args.containsKey("-start")){
             javaxt.utils.Value start = getValue(args, "-start");
             Config config = getConfig(args, jar);
